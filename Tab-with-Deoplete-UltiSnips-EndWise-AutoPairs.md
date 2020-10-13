@@ -1,6 +1,9 @@
 Note that you should be able to do this with almost any other mapping, provided they don't mess with your <CR>.
 
 ```vim
+" Set completeopt to have a better completion experience
+set completeopt=menuone,noinsert,noselect
+
 let g:UltiSnipsExpandTrigger = "<nop>"
 let g:UltiSnipsJumpForwardTrigger = "<Tab>"
 let g:UltiSnipsJumpBackwardTrigger = "<S-Tab>"
@@ -14,6 +17,7 @@ function ExpandSnippetOrCarriageReturn()
     endif
 endfunction
 let g:endwise_no_mappings = 1
+let g:AutoPairsMapCR = 0
 
 function! s:check_last_char_was_space() abort
   let col = col('.') - 1
